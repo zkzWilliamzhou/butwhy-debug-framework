@@ -160,10 +160,10 @@ class TestCapture(unittest.TestCase):
         self.assertEqual(jsonutil.canonical(a), jsonutil.canonical(b))
 
     def test_no_secret_material_in_capsule(self):
-        os.environ["BUTWHY_TEST_TOKEN"] = "ghp_abcdefghijklmnopqrstuvwxyz0123456789"
+        os.environ["BUTWHY_TEST_TOKEN"] = "ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000"
         try:
             cap = capture.capture_environment([self.root], dict(DEFAULT_BOUNDS))
-            self.assertNotIn("ghp_abcdefghijklmnopqrstuvwxyz0123456789", repr(cap))
+            self.assertNotIn("ghp_EXAMPLE_NOT_A_REAL_TOKEN_0000000000", repr(cap))
         finally:
             del os.environ["BUTWHY_TEST_TOKEN"]
 
